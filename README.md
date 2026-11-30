@@ -18,27 +18,51 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 3. Trend over time(2012-2024): Fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
 4. Overlap between inside and outside of the regulated areas: For some fishery closure start dates, did effort in turtle-record cells fall after designation? 
 
-## Data Description (includes Schema and sources with URL)
-The file holds weekly ad spending per political advertiser. It is
-tab-separated, and its first line is a header.
+#### Global AIS-based Apparent Fishing Effort Dataset:
 
-| Property | Value |
-| --- | --- |
-| Data rows (excluding header) | 104,266 |
-| Columns | 24 |
-| Date range | 2025-01-05 to 2026-10-25 (95 weekly dates, each a Sunday) |
-| Distinct `advertiser_id` | 8,859 |
-| Distinct `advertiser_name` | 8,696 (one name can have several ids) |
+https://zenodo.org/records/14982712?preview_file=undefined
 
-Columns, in file order:
+## Data description 
+Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell, flag state, and gear type. Daily files are at 0.01° resolution and monthly files are at 0.1° resolution. Goal 2 uses the monthly files, and the turtle join uses 0.1° cells.
+
+**Schema**
 
 | Column | Type | Notes |
 | --- | --- | --- |
-| `advertiser_id` | string | e.g. `AR02508940244431142913` |
-| `advertiser_name` | string | Free text. May contain quotes, leading spaces and non-Latin characters. |
-| `election_cycle` | string | Empty in every row |
-| `week_start_date` | date | `YYYY-MM-DD` |
-| `spend_usd`, `spend_eur`, `spend_inr`, `spend_bgn`, `spend_czk`, `spend_dkk`, `spend_huf`, `spend_pln`, `spend_ron`, `spend_sek`, `spend_gbp`, `spend_nzd`, `spend_ils`, `spend_aud`, `spend_twd`, `spend_brl`, `spend_ars`, `spend_zar`, `spend_clp`, `spend_mxn` | int | Spend in each currency. Most values are 0, and some columns (e.g. `spend_eur`) are 0 in every row. |
+| `date` | date | `YYYY-MM-DD` (daily files). Monthly files carry a month field instead. |
+| `cell_ll_lat` | float | Latitude of the cell's lower-left corner |
+| `cell_ll_lon` | float | Longitude of the cell's lower-left corner |
+| `flag` | string | Vessel flag state (ISO3). |
+| `geartype` | string | Gear class, e.g. `drifting_longlines`, `trawlers`, `purse_seines` |
+| `hours` | float | Total vessel hours present in the cell |
+| `fishing_hours` | float | Hours classified as fishing |
+| `mmsi_present` | int | Count of distinct vessels (MMSI) in the cell |
+
+
+#### GBIF API
+
+https://api.gbif.org/
+
+## Data description 
+Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` and `hasGeospatialIssue=false`.
+
+**Schema**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `gbifID` | string | Unique GBIF occurrence ID |
+| `scientificName` | string | e.g. *Chelonia mydas* |
+| `family` | string | `Cheloniidae` or `Dermochelyidae` |
+| `species` | string | May be null |
+| `taxonKey` | int | GBIF taxon identifier |
+| `decimalLatitude` | float | WGS84 |
+| `decimalLongitude` | float | WGS84 |
+| `coordinateUncertaintyInMeters` | float|
+| `eventDate` | string | ISO 8601 |
+| `year`, `month`, `day` | int | May be null |
+| `basisOfRecord` | string | `HUMAN_OBSERVATION` |
+| `countryCode` | string | ISO2, null for many open-ocean records |
+| `datasetKey` | string | Source dataset, useful for spotting duplicates |
 
 
 ## Repository Structure
