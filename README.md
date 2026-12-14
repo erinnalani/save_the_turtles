@@ -21,6 +21,8 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 
 #### Global AIS-based Apparent Fishing Effort Dataset:
 
+_Data used in Notebook 01 to identify vessel locations and vessels date/time spent at location_
+
 https://zenodo.org/records/14982712?preview_file=undefined
 
 ### Data description 
@@ -40,7 +42,9 @@ Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell,
 | `mmsi_present` | int | Count of distinct vessels (MMSI) in the cell |
 
 
-#### GBIF API
+#### GBIF API 
+
+_Data used in Notebook 02 to identify turtle sightings_
 
 https://api.gbif.org/
 
