@@ -13,7 +13,7 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 
 ## Analysis Goals
 
-1. Gear type ranking of overlap: Which gear types put the largest share of their fishing hour into 0.1 degree cells with the GBIF records of Cheloniidae or Dermochelyidae?
+1. Potential risk to turtles by gear type: Which gear types are most frequently used in areas with turtle presence and how long are they fishing in those areas?
 2. Seasonal overlap in regions: In which months does longline effort overlap most with turtle records. The monthly files do the direct month by month join. 
 3. Trend over time(2012-2024): Fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
 4. Overlap between inside and outside of the regulated areas: For some fishery closure start dates, did effort in turtle-record cells fall after designation? 
@@ -71,10 +71,11 @@ Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` a
 .
 ├── requirements.txt
 ├── main.ipynb
-├── set_gcp_credentials.ipynb
-├── create_fleet_rdd.ipynb
-├── create_occurences_rdd.ipynb
-├── join_fleet_occurences.ipynb
+├── 00_setup_gcp.ipynb
+├── 01_create_fleet_rdd.ipynb
+├── 02_create_occurences_rdd.ipynb
+├── 03_join_fleet_occurences.ipynb
+├── 04_erin_gear_type_vis.ipynb
 ├── LICENSE
 ├── .gitignore
 └── README.md
