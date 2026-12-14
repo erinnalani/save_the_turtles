@@ -23,7 +23,7 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 https://zenodo.org/records/14982712?preview_file=undefined
 
 ## Data description 
-Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell, flag state, and gear type. Daily files are at 0.01° resolution and monthly files are at 0.1° resolution. Goal 2 uses the monthly files, and the turtle join uses 0.1° cells.
+Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell, flag state, and gear type. Daily files are at 0.01° resolution and monthly files are at 0.1° resolution. Goal 2 uses the monthly files, but the turtle join uses 1° cells, as the turtle data is sparse at 0.1˚.
 
 **Schema**
 
@@ -75,7 +75,7 @@ Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` a
 ├── 01_create_fleet_rdd.ipynb
 ├── 02_create_occurences_rdd.ipynb
 ├── 03_join_fleet_occurences.ipynb
-├── 04_erin_gear_type_vis.ipynb
+├── 04_vis_gear_type_fishing_hours.ipynb
 ├── LICENSE
 ├── .gitignore
 └── README.md
