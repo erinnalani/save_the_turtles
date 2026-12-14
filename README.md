@@ -1,4 +1,5 @@
 # Risk Of Turtle Bycatch by Fishing Equipment Type and Turtle Hotspot
+
 ## save_the_turtles
 
 ## Team Members 
@@ -22,7 +23,7 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 
 https://zenodo.org/records/14982712?preview_file=undefined
 
-## Data description 
+### Data description 
 Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell, flag state, and gear type. Daily files are at 0.01° resolution and monthly files are at 0.1° resolution. Goal 2 uses the monthly files, but the turtle join uses 1° cells, as the turtle data is sparse at 0.1˚.
 
 **Schema**
@@ -43,7 +44,7 @@ Apparent fishing effort derived from AIS vessel tracks, aggregated by grid cell,
 
 https://api.gbif.org/
 
-## Data description 
+### Data description 
 Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` and `hasGeospatialIssue=false`.
 
 **Schema**
@@ -76,7 +77,31 @@ Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` a
 ├── 02_create_occurences_rdd.ipynb
 ├── 03_join_fleet_occurences.ipynb
 ├── 04_vis_gear_type_fishing_hours.ipynb
+├── 05_time_trend_viz
 ├── LICENSE
 ├── .gitignore
 └── README.md
 ```
+
+
+## Notebooks 
+
+#####00_setup_gcp.ipynb
+> - Set up GCS credentials
+> - Force setting the spark config to our project 
+
+#####01_create_fleet_rdd.ipynb
+> Clean AIS vessel tracking data and bin into 1-degree grid cells by year and month so they can be joined with the turtle sighting data in `03_join_fleet_occurences`
+
+#####02_create_occurences_rdd.ipynb
+> Clean raw GBIF sea-turtle record and bin into 1 degree grid cells by year and month so they can be joined with the fishing data in `03_join_fleet_occurences`.
+
+#####03_join_fleet_occurences.ipynb
+> Join the binned fishing effort and binned turtle records on (lat_bin, lon_bin, year, month), producing three joined datasets.
+
+#####04_vis_gear_type_fishing_hours.ipynb
+> Visualize: Potential risk to turtles by gear type: Which gear types are most frequently used in areas with turtle presence and how long are they fishing in those areas? Where is this overlap concentrated geographically?
+
+#####05_time_trend_viz
+> Visualize: Has fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
+
