@@ -17,7 +17,6 @@ We are trying to determine what areas are more at risk for turtle bycatch given 
 1. Potential risk to turtles by gear type: Which gear types are most frequently used in areas with turtle presence and how long are they fishing in those areas?
 2. Seasonal overlap in regions: In which months does longline effort overlap most with turtle records. The monthly files do the direct month by month join. 
 3. Trend over time(2012-2024): Fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
-4. Overlap between inside and outside of the regulated areas: For some fishery closure start dates, did effort in turtle-record cells fall after designation? 
 
 #### Global AIS-based Apparent Fishing Effort Dataset:
 
@@ -82,6 +81,7 @@ Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` a
 ├── 03_join_fleet_occurences.ipynb
 ├── 04_vis_gear_type_fishing_hours.ipynb
 ├── 05_time_trend_viz
+├── 06_seasonal_overlap_viz
 ├── LICENSE
 ├── .gitignore
 └── README.md
@@ -107,5 +107,8 @@ Filtered to families Cheloniidae and Dermochelyidae, with `hasCoordinate=true` a
 > Visualize: Potential risk to turtles by gear type: Which gear types are most frequently used in areas with turtle presence and how long are they fishing in those areas? Where is this overlap concentrated geographically?
 
 #####05_time_trend_viz
+> Visualize: Has fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
+
+#####05_seasonal_overlap_viz
 > Visualize: Has fishing effort inside turtle record hotspots grown, shrunk or shifted faster than effort elsewhere?
 
